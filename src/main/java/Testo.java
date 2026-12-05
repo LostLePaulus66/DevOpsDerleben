@@ -7,7 +7,7 @@ public class Testo {
 
     public static String convert(int fizzBuzz) {
         if (fizzBuzz % 15 == 0) {
-            return "FizzBuzz";
+            return "FizzBuzz-Branch";
         }
         if (fizzBuzz % 3 == 0) {
             return "Fizz";
