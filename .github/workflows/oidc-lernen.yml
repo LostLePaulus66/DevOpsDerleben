@@ -1,0 +1,29 @@
+name: OIDC Lernuebung
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  oidc-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Workflow-Kontext anzeigen
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+
+      - name: OIDC-Berechtigung pruefen
+        run: |
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ] &&
+             [ -n "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" ]; then
+            echo "OIDC-Anforderung ist verfuegbar."
+          else
+            echo "OIDC-Anforderung ist nicht verfuegbar."
+            exit 1
+          fi
